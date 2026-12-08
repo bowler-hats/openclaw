@@ -1,0 +1,8 @@
+.DS_Store
+._*
+# Local environment of a test run: sources keep the .env.example template only
+.env
+# Handover tools installed per session from the maintainers' skills (passation.sh --maj-outils), not distributed
+tools/passation.sh
+tools/verifier-memoires.sh
+tools/hooks/
