@@ -10,7 +10,7 @@ Maintainer's decision of 2026-12-08: the scheme of `bowler-hats/runner-ci` (`htt
 - The gateway image (published by OpenClaw) is pinned by version and digest by Renovate (`docker:pinDigests`) in `main`.
 - Reasons: the digest of an image built by the repository only exists after the build; Dockhand never sees a missing image; an update = a pull request; same scheme for every repository.
 - Ruled out: a single branch with Dockhand reading `.env.example` with active values ("additional environment file", passed to `docker compose --env-file`, read in Dockhand's code, not tried) — two merges per update and an exception to the other repositories.
-- Tools: copies of `tools/render-version.mjs`, `tools/dotenv.mjs`, `tools/deploy-branch.sh` from runner-ci (commit f003403) with their tests, until a shared reusable workflow of the organization exists (OC-30). A public repository only calls workflows stored in a public repository (docs.github.com, read on 2026-12-08).
+- Tools: copies of `tools/render-version.mjs`, `tools/dotenv.mjs`, `tools/deploy-branch.sh` from runner-ci (commit f003403) with their tests, until a shared reusable workflow of the organization exists (OC-30). Superseded on 2026-12-10: those shared workflows exist (bowler-hats/.github v0.2.1) and lot 1 uses them (OC-30, closed). A public repository only calls workflows stored in a public repository (docs.github.com, read on 2026-12-08).
 
 ## `.env` as Dockhand sees it
 

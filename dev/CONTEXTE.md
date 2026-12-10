@@ -1,6 +1,6 @@
 # Context — openclaw
 
-Up to date with lot 7 (2026-12-10): no release yet.
+Up to date with lot 8 (2026-12-10): no release yet.
 
 Handover notes for the maintainers. English throughout, except the words the handover tools read (column headers, statuses and keywords such as `fait`, `en cours`, `vérifié`, the « Savoir » and « Carte des fichiers » headings).
 
@@ -12,8 +12,9 @@ Docker Compose stack of OpenClaw for a self-hosted host followed by Dockhand: ga
 - OpenClaw in Docker: images and tags, container user, read-only root and capabilities, write paths, persistent folders, setup, reverse proxy, telemetry, memory provider: `dev/studies/openclaw-docker.md` (2026-12-08) ; vérifié 08/12/2026
 - Agents' browser: sandbox browser image, CDP relay, SSRF policy, `cdpUrl`, `DOCKER-USER`, images ruled out: `dev/studies/browser.md` (2026-12-08) ; vérifié 08/12/2026
 - Claude auth profiles, profile order, API key name, billing, ACP; Signal channel, `signal-cli`, pairing, other channels: `dev/studies/claude-and-signal.md` (2026-12-08) ; vérifié 08/12/2026
-- Delivery to Dockhand: `main` and `deploy` branches, runner-ci tools, `.env` as Dockhand reads it, variable prefixes, hosted runners, attestations: `dev/studies/dockhand-delivery.md` (2026-12-08) ; vérifié 08/12/2026
+- Delivery to Dockhand: `main` and `deploy` branches, runner-ci tools, `.env` as Dockhand reads it, variable prefixes, hosted runners, attestations: `dev/studies/dockhand-delivery.md` (2026-12-10) ; vérifié 10/12/2026
 - Workstation files for agents: headless node, file MCP servers per scope: `dev/studies/workstation-files.md` (2026-12-08) ; vérifié 08/12/2026
+- Versions and merges with the starter kit's tools (changie fragments, `tools/pret.sh` and its settings, which paths take a version): `tools/pret.conf`, `.changie.yaml` (2026-12-10) ; vérifié 10/12/2026
 - Organization's rules as applied here: merge by the session at green except sensitive pull requests, common check called by `check`: `CLAUDE.md`, `.github/workflows/check.yml` (2026-12-10) ; vérifié 10/12/2026
 
 ## Decisions
@@ -26,7 +27,7 @@ The maintainer's, 2026-12-08, unless stated otherwise.
 - Channel: Signal, on a dedicated number of the maintainer. Telegram and WhatsApp ruled out.
 - Agents' browser included from the start (monitoring, research, scraping; a browser driven by Claude is expensive within its plan): separate container, OpenClaw's official "sandbox browser" image built by this repository (option A, Chromium); `-browser` inside the gateway refused.
 - Hosting: GitHub, organization `bowler-hats`; every installation value is a variable, examples in `example.com` (RFC 2606) and `192.0.2.x` (RFC 5737); default folder `/docker/openclaw/<service>`.
-- Delivery: runner-ci's scheme, two branches `main` and `deploy`, `deploy` written by the CI only (`dev/studies/dockhand-delivery.md`).
+- Delivery: runner-ci's scheme, two branches `main` and `deploy`, `deploy` written by the CI only (`dev/studies/dockhand-delivery.md`); since 2026-12-10 through the organization's shared workflows (`release/README.md` of bowler-hats/.github) rather than copies of runner-ci's tools.
 - Compose: the stack variables (Dockhand) carry the interpolated values; only the `env_file:` directive is ruled out. Rules: skill `docker-compose-security`.
 - OpenTelemetry on, with what it takes to use and display the data; where: OC-4.
 - `host.docker.internal` kept but off by default: `extra_hosts: ["host.docker.internal:${<variable>:-192.0.2.1}"]` (documentation address, unreachable), `host-gateway` in the variable to turn it on (variable name: OC-36).
@@ -47,3 +48,4 @@ The maintainer's, 2026-12-08, unless stated otherwise.
 ## State
 - Lot 0: repository set up (notes, backlog, lot 1 specification). No code, no image.
 - Lot 7: merge instruction aligned on the organization's rule; `check` workflow (organization's common check only, no own tests yet).
+- Lot 8: starter kit files (`.npmrc`, agent settings), versions by changie and `tools/pret.sh`, `check` calling the common and version checks at `bowler-hats/.github` v0.2.1. No release workflow yet: lot 1 calls the organization's shared workflows (version, image, delivery).
