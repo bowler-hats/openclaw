@@ -8,16 +8,16 @@ Build OpenClaw's "sandbox browser" image (option A, `dev/studies/browser.md`) on
 
 ## Prerequisites
 
-- OC-21: at least squash merge only and a read-only workflow token before the first pull request; `deploy` protected before the branch is first written.
+- OC-21: at least squash merge only and a read-only workflow token before this lot's pull request; `deploy` protected before the branch is first written.
 - Pinned OpenClaw tag: `v2026.12.4` on 2026-12-08; check the latest stable again at the start of the lot (`git ls-remote --tags https://github.com/openclaw/openclaw`).
 
 ## Scope
 
 - `images/browser/`: `Dockerfile.browser` and its entrypoint taken as they are from upstream at the pinned tag (`scripts/docker/sandbox/`), copyright notice and MIT License kept (upstream license file next to them, or at the head of the files); any change from upstream written and justified in the file.
-- CI (`.github/workflows/`): build on `ubuntu-latest`, vulnerability scan of the image, publication on `ghcr.io/bowler-hats/<name to settle>` on merge only, keyless signature and provenance attestation (and SBOM if cheap), permissions dropped at the top (`permissions: {}`) and granted per job, actions pinned by digest, `persist-credentials: false`. Model: runner-ci's `.github/workflows/ci.yml` (commit f003403).
+- CI (`.github/workflows/`): build on `ubuntu-latest`, vulnerability scan of the image, publication on `ghcr.io/bowler-hats/<name to settle>` on merge only, keyless signature and provenance attestation (and SBOM if cheap), permissions dropped at the top (`permissions: {}`) and granted per job, actions pinned by digest, `persist-credentials: false`. Model: runner-ci's `.github/workflows/ci.yml` (commit f003403). Every job of the pull request CI goes into the `needs` of the `check` job of `.github/workflows/check.yml` (lot 7), the repository's own tests as a `tests` job.
 - Tools copied from runner-ci (commit f003403) with their tests: `tools/render-version.mjs`, `tools/dotenv.mjs`, `tools/deploy-branch.sh`, and for the scan `tools/trivy.sh` and `tools/trivy-ignore.rego`; adapted to the image name and to `KEEP_COMMENTED`.
 - Handover checks from runner-ci: `tests/handover.test.mjs` and `tools/check-version.sh`, adapted to this repository: the notes' header line becomes « Up to date with étiquette **vX.Y.Z** » once `VERSION` exists (the form `CONTEXTE_MOTIF` of `passation.conf` reads), and the test's minimum number of closed lines (10 in runner-ci) fits this archive (3 lines at lot 0).
-- `VERSION`, `CHANGELOG.md` (two-sentence entry, at most 550 characters), `renovate.json` (runner-ci's model; the upstream image of the Dockerfile followed by Renovate), `package.json` and its lock file (test dependencies, as in runner-ci), `.gitignore` (`node_modules/` and build outputs), `CLAUDE.md` (a "Verify" line with the test commands), `SECURITY.md` and `README.md` updated (attribution, published image).
+- `VERSION`, `CHANGELOG.md` (two-sentence entry, at most 550 characters), `renovate.json` (runner-ci's model; the upstream image of the Dockerfile followed by Renovate), `package.json` and its lock file (test dependencies, as in runner-ci), `.gitignore` (`node_modules/` and build outputs), `CLAUDE.md` (the test commands added to its "Verify" line), `SECURITY.md` and `README.md` updated (attribution, published image).
 
 ## To settle within the lot
 
