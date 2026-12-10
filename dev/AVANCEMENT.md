@@ -1,6 +1,6 @@
 # Backlog — openclaw
 
-Up to date with lot 0 (2026-12-08): no release yet.
+Up to date with lot 7 (2026-12-10): no release yet.
 
 The only list of what is left to do, check, decide or watch (skill `passation`). A line never disappears: its status becomes `fait vX.Y.Z`, `fait DD/MM : …`, `abandonné : reason` or `fusionné → ID`, and the change that closes it moves it to the top of `dev/AVANCEMENT-clos.md` once its lot is no longer open; an id exists once across both files. Column headers, statuses and keywords stay in French: the handover tools read them. Priorities: P0 security or loss, P1 skews a decision, P2 reliability, P3 comfort, P4 when convenient, V watch. No installation value here (public repository): such values live in the stack variables and outside the repository.
 
@@ -15,6 +15,7 @@ The only list of what is left to do, check, decide or watch (skill `passation`).
 | `dev/lots/` | detail: lot specifications |
 | `README.md`, `SECURITY.md`, `CLAUDE.md`, `LICENSE` | source: presentation, reporting, session instructions, license |
 | `passation.conf`, `.gitignore` | source: tooling |
+| `.github/workflows/check.yml` | source: the `check` of pull requests (organization's common check) |
 
 ## Lots
 
@@ -27,6 +28,7 @@ The only list of what is left to do, check, decide or watch (skill `passation`).
 | 4 | Signal channel; OC-18, OC-39 | minor; targeted review (Sonnet) | `docker-compose.yml`, `.env.example` | lot 2 | proposé |
 | 5 | OpenTelemetry, collection and display; OC-28, OC-38 | minor; targeted review (Sonnet) | `docker-compose.yml`, `.env.example` | lot 2, OC-4 | proposé |
 | 6 | first agents and providers; OC-5, OC-16, OC-17, OC-22 à OC-27, OC-29, OC-35 | minor; targeted review (Sonnet) | OpenClaw configuration without secrets | lot 2 | proposé |
+| 7 | OC-44 | organization rules: merge instruction, `check` workflow; targeted review (Opus) | `CLAUDE.md`, `.github/workflows/check.yml`, `dev/` | — | fait 10/12 : merge instruction aligned on the organization's rule, `check` calls the common check ; arrivé : `CLAUDE.md`, `.github/workflows/check.yml` |
 
 ## Lines
 
@@ -55,7 +57,7 @@ The only list of what is left to do, check, decide or watch (skill `passation`).
 | OC-16 | P1 | Per-agent SecretRef mechanism for the API key (`models status --probe`) | Claude | 6 | open |
 | OC-17 | P2 | Key name of the shared memory: `memorySearch.extraPaths` or under `memory.search` | Claude | 6 | open |
 | OC-18 | P1 | No Signal account active on the dedicated number before registering it with `signal-cli` | maintainer | 4 | open |
-| OC-21 | P0 | GitHub settings: squash merge only; `main` protected (pull request required, admin bypass) and `deploy` (written by the CI only); workflow token read-only, permissions per job; Dependabot and malware alerts; code scanning (default setup, once there is code); secret scanning and push protection; private vulnerability reporting; GHCR package public after the first publication (born public in runner-ci, to check) | maintainer, or Claude in the maintainer's browser | — | open: prerequisite of lot 1; maintainer's browser unreachable on 2026-12-08 |
+| OC-21 | P0 | GitHub settings: squash merge only; `main` protected (pull request and `check` required by the organization's rulesets, no bypass) and `deploy` (written by the CI only); workflow token read-only, permissions per job; Dependabot and malware alerts; code scanning (default setup, once there is code); secret scanning and push protection; private vulnerability reporting; GHCR package public after the first publication (born public in runner-ci, to check) | maintainer | — | open: prerequisite of lot 1 (settings are the maintainer's gestures, never a session's) |
 
 ### Stack design
 
@@ -75,6 +77,7 @@ The only list of what is left to do, check, decide or watch (skill `passation`).
 | OC-19 | P4 | Ask OpenClaw to publish the "sandbox browser" image (issue on the upstream repository) | maintainer | — | open: if wanted |
 | OC-30 | P3 | Sharing the `deploy` branch tools between repositories (shared reusable workflow of the organization): belongs to the organization's repository harmonization project, message sent on 2026-12-08 | maintainer | — | open: followed outside this repository; meanwhile, copies of runner-ci's tools (lot 1) |
 | OC-41 | P3 | Skill sources (outside this repository): language rule of public repositories in `passation` (English except what the tools read) to write in its sources; section « Pile suivie par Dockhand depuis Git » of `docker-compose-security` to report into its sources (OC-3) | maintainer, Claude | — | open: in the skills source repository |
+| OC-45 | P3 | Renovate in this repository, extending the organization's preset; it also advances the pinned commit of the common check in `.github/workflows/check.yml`, frozen until then | Claude | — | open: once the maintainer opens Renovate to this repository |
 
 ### Claude's recommendations, not validated
 

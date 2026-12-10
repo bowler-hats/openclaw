@@ -2,7 +2,7 @@
 
 Docker Compose stack to self-host [OpenClaw](https://github.com/openclaw/openclaw) on one host managed by [Dockhand](https://github.com/Finsys/dockhand): the gateway, its CLI, and the agents' browser in a separate, hardened container.
 
-**Status: not usable yet.** The repository is set up; the browser image, the CI and the stack come next.
+**Status: not usable yet.** The repository is set up; the browser image, its CI and the stack come next.
 
 - **Gateway**: official image `ghcr.io/openclaw/openclaw`, pinned by version and digest, hardened (read-only root filesystem, all capabilities dropped, no new privileges, memory and process limits).
 - **Agents' browser**: OpenClaw's sandbox browser image (Chromium under Xvfb, CDP relay that requires a token, optional noVNC), which OpenClaw does not publish; built here from the upstream files at a pinned OpenClaw tag on GitHub-hosted runners, and published on GHCR with signature and provenance.

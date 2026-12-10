@@ -1,6 +1,6 @@
 # Context — openclaw
 
-Up to date with lot 0 (2026-12-08): no release yet.
+Up to date with lot 7 (2026-12-10): no release yet.
 
 Handover notes for the maintainers. English throughout, except the words the handover tools read (column headers, statuses and keywords such as `fait`, `en cours`, `vérifié`, the « Savoir » and « Carte des fichiers » headings).
 
@@ -8,12 +8,13 @@ Handover notes for the maintainers. English throughout, except the words the han
 Docker Compose stack of OpenClaw for a self-hosted host followed by Dockhand: gateway (`openclaw-gateway`), CLI (`openclaw-cli`) and the agents' browser in a separate container; plus the build of OpenClaw's "sandbox browser" image, which upstream does not publish. Step 1: gateway reachable over HTTPS behind the installation's reverse proxy, Claude connected (two profiles, Mistral next), Signal as the channel, separate browser, OpenTelemetry export collected and displayed. No agent on e-mail or on an ERP at this stage; agents' access to a workstation's files comes later (OC-20). End-of-step criteria: local health (`/healthz` answers 200 on the host); UI reachable from the local network and the VPN, refused (403) from the Internet; a model reply to a Signal message; a page opened by the browser container; cost and token counters displayed; persistent folders identified for backup (OC-40).
 
 ## Savoir
-- Public repository conventions, language rule, installation values, handover, attribution: `CLAUDE.md` (2026-12-08), `README.md` (2026-12-08) ; vérifié 08/12/2026
+- Public repository conventions, language rule, installation values, handover, attribution: `CLAUDE.md` (2026-12-10), `README.md` (2026-12-08) ; vérifié 10/12/2026
 - OpenClaw in Docker: images and tags, container user, read-only root and capabilities, write paths, persistent folders, setup, reverse proxy, telemetry, memory provider: `dev/studies/openclaw-docker.md` (2026-12-08) ; vérifié 08/12/2026
 - Agents' browser: sandbox browser image, CDP relay, SSRF policy, `cdpUrl`, `DOCKER-USER`, images ruled out: `dev/studies/browser.md` (2026-12-08) ; vérifié 08/12/2026
 - Claude auth profiles, profile order, API key name, billing, ACP; Signal channel, `signal-cli`, pairing, other channels: `dev/studies/claude-and-signal.md` (2026-12-08) ; vérifié 08/12/2026
 - Delivery to Dockhand: `main` and `deploy` branches, runner-ci tools, `.env` as Dockhand reads it, variable prefixes, hosted runners, attestations: `dev/studies/dockhand-delivery.md` (2026-12-08) ; vérifié 08/12/2026
 - Workstation files for agents: headless node, file MCP servers per scope: `dev/studies/workstation-files.md` (2026-12-08) ; vérifié 08/12/2026
+- Organization's rules as applied here: merge by the session at green except sensitive pull requests, common check called by `check`: `CLAUDE.md`, `.github/workflows/check.yml` (2026-12-10) ; vérifié 10/12/2026
 
 ## Decisions
 The maintainer's, 2026-12-08, unless stated otherwise.
@@ -33,6 +34,7 @@ The maintainer's, 2026-12-08, unless stated otherwise.
 - Agents allowed to work on the workstation's files, with folders restricted per agent on the fly; same requirement for the browser (`dev/studies/workstation-files.md`, OC-20).
 - Published image: signature and provenance in any case; no maintenance commitment to third parties.
 - Decided by Claude, not disputed: telemetry to OpenClaw off by default in the compose file (`OPENCLAW_NO_AUTO_UPDATE=1`, `DO_NOT_TRACK=1`, `CLAWHUB_DISABLE_TELEMETRY=1`), reversible through the variables.
+- Merge (organization's rule, 2026-12-08, applied in lot 7): a session squash-merges a pull request at green after a fresh review; a sensitive one (new capability, weakened check) waits for the maintainer's word. The `check` job calls the organization's common check at a pinned commit of `bowler-hats/.github`; lot 1 adds its own tests to it.
 - Handover: tools installed per session from the maintainers' skills and ignored by git (same scheme as runner-ci). First commit straight on `main`; then every change through a pull request, merged by squash; handover blocks `Relecture:`, `Constats:`, `Registre:` and `Savoir:` in the pull request body (keywords in French as `CLAUDE.md` lists them); no `LIVRABLES` in `passation.conf`.
 
 ## Pitfalls
@@ -43,4 +45,5 @@ The maintainer's, 2026-12-08, unless stated otherwise.
 - Public repository: the whole history is public from the first commit; a leak can only be removed by rewriting it.
 
 ## State
-- Lot 0: repository set up (notes, backlog, lot 1 specification). No code, no image, no CI.
+- Lot 0: repository set up (notes, backlog, lot 1 specification). No code, no image.
+- Lot 7: merge instruction aligned on the organization's rule; `check` workflow (organization's common check only, no own tests yet).

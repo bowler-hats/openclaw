@@ -1,0 +1,30 @@
+# Check of this repository (pattern: the organization's starter kit, `kit/template/.github/workflows/check.yml` of
+# bowler-hats/.github). Its `check` job, the one the organization's rulesets will require, passes only when every job it
+# needs passed: today `common`, the organization's common check (gitleaks on the whole history, actionlint, zizmor),
+# called at a pinned commit (bowler-hats/.github publishes no version tag yet; Renovate advances it once it runs here,
+# OC-45). Lot 1 adds this repository's own tests as a `tests` job in `needs`. `check` always runs (`always()`) and
+# fails when a job it needs failed, was skipped or was cancelled: a skipped required check would count as passed.
+# Read-only token; no secret.
+name: check
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  common:
+    uses: bowler-hats/.github/.github/workflows/common-check.yml@ecda4766adbb76a8f7d547af1ec1efd9bc6c0fd5 # no version tag yet
+    permissions:
+      contents: read
+  check:
+    needs: [common]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every job it needs passed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: jq -e 'length > 0 and all(. == "success")' <<<"$RESULTS"
