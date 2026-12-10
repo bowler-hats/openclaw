@@ -14,7 +14,7 @@ The only list of what is left to do, check, decide or watch (skill `passation`).
 | `dev/studies/` | detail: facts gathered and trials, indexed by the « Savoir » section of the context |
 | `dev/lots/` | detail: lot specifications |
 | `README.md`, `SECURITY.md`, `CLAUDE.md`, `LICENSE` | source: presentation, reporting, session instructions, license |
-| `passation.conf`, `.gitignore` | source: tooling |
+| `passation.conf`, `.gitignore`, `renovate.json` | source: tooling (Renovate extends the organization's preset) |
 | `.github/workflows/check.yml` | source: the `check` of pull requests (organization's common check) |
 
 ## Lots
@@ -77,7 +77,7 @@ The only list of what is left to do, check, decide or watch (skill `passation`).
 | OC-19 | P4 | Ask OpenClaw to publish the "sandbox browser" image (issue on the upstream repository) | maintainer | — | open: if wanted |
 | OC-30 | P3 | Sharing the `deploy` branch tools between repositories (shared reusable workflow of the organization): belongs to the organization's repository harmonization project, message sent on 2026-12-08 | maintainer | — | open: followed outside this repository; meanwhile, copies of runner-ci's tools (lot 1) |
 | OC-41 | P3 | Skill sources (outside this repository): language rule of public repositories in `passation` (English except what the tools read) to write in its sources; section « Pile suivie par Dockhand depuis Git » of `docker-compose-security` to report into its sources (OC-3) | maintainer, Claude | — | open: in the skills source repository |
-| OC-45 | P3 | Renovate in this repository, extending the organization's preset; it also advances the pinned commit of the common check in `.github/workflows/check.yml`, frozen until then | Claude | — | open: once the maintainer opens Renovate to this repository |
+| OC-45 | P3 | Renovate in this repository, extending the organization's preset; it should also advance the pinned commit of the common check in `.github/workflows/check.yml`, if it reads a pin with no version tag (otherwise: a version tag in bowler-hats/.github, or a regex manager here) | Claude | — | en cours : Renovate on since PR 3 (organization's preset); whether it advances a pin with no version tag is not established: read the Dependency Dashboard after the merge |
 
 ### Claude's recommendations, not validated
 
