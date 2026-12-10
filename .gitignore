@@ -2,6 +2,8 @@
 ._*
 # Local environment of a test run: sources keep the .env.example template only
 .env
+.env.*
+!.env.example
 # Handover tools installed per session from the maintainers' skills (passation.sh --maj-outils), not distributed
 tools/passation.sh
 tools/verifier-memoires.sh
