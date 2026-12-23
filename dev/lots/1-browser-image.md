@@ -42,4 +42,4 @@ Checked by the reviewer in a fresh context, each with its proof:
 
 - A public repository only calls workflows stored in a public repository.
 - GHCR packages published by a public repository's CI were born public in runner-ci (seen on 2026-12-04): check it here, then close the GHCR part of OC-21.
-- Pull request body: blocks `Relecture:`, `Constats:`, `Registre:` and `Savoir:`, keywords in French as `CLAUDE.md` lists them (squash merge: the commit on `main` only keeps the title).
+- Pull request body: blocks `Relecture:`, `Constats:`, `Registre:` and `Savoir:`, in the form `CLAUDE.md` gives (`tools/pret.sh` checks it and copies the body into the commit).
