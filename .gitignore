@@ -5,6 +5,4 @@
 .env.*
 !.env.example
 # Handover tools installed per session from the maintainers' skills (passation.sh --maj-outils), not distributed
-tools/passation.sh
-tools/verifier-memoires.sh
-tools/hooks/
+dev/outils/

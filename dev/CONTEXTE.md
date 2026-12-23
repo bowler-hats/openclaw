@@ -2,7 +2,7 @@
 
 Up to date with lot 8 (2026-12-10): no release yet.
 
-Handover notes for the maintainers. English throughout, except the words the handover tools read (column headers, statuses and keywords such as `fait`, `en cours`, `vérifié`, the « Savoir » and « Carte des fichiers » headings).
+Handover notes for the maintainers. New notes are written in French since 2026-12-24 (the organization's language rule); the earlier ones stay in English.
 
 ## Purpose
 Docker Compose stack of OpenClaw for a self-hosted host followed by Dockhand: gateway (`openclaw-gateway`), CLI (`openclaw-cli`) and the agents' browser in a separate container; plus the build of OpenClaw's "sandbox browser" image, which upstream does not publish. Step 1: gateway reachable over HTTPS behind the installation's reverse proxy, Claude connected (two profiles, Mistral next), Signal as the channel, separate browser, OpenTelemetry export collected and displayed. No agent on e-mail or on an ERP at this stage; agents' access to a workstation's files comes later (OC-20). End-of-step criteria: local health (`/healthz` answers 200 on the host); UI reachable from the local network and the VPN, refused (403) from the Internet; a model reply to a Signal message; a page opened by the browser container; cost and token counters displayed; persistent folders identified for backup (OC-40).
@@ -20,7 +20,7 @@ Docker Compose stack of OpenClaw for a self-hosted host followed by Dockhand: ga
 ## Decisions
 The maintainer's, 2026-12-08, unless stated otherwise.
 - One repository, public from the start: the stack and the browser image, built on GitHub-hosted runners and published on public GHCR (confirmed in lot 0; on GitHub Free or Team, provenance attestations only exist for public repositories). MIT License, like OpenClaw (lot 0).
-- Language: everything in English (README, `CLAUDE.md`, `dev/` notes, code comments, compose and `.env.example` comments, commit messages, pull requests), except what the handover tools read in French.
+- Language: everything in English (README, `CLAUDE.md`, `dev/` notes, code comments, compose and `.env.example` comments, commit messages, pull requests), except what the handover tools read in French. Replaced on 2026-12-24 by the organization's language rule (`CLAUDE.md`, `Language case: international`): the detail of pull requests and new `dev/` notes are in French.
 - OpenClaw runs in Docker on the host. Claude Desktop and Claude Code stay on the workstation for heavy development and long conversations. No GPU on the host for now.
 - UI access: HTTPS through the installation's reverse proxy (TLS termination, source filtering: local network and VPN only); gateway port published on the host's address as well as on `127.0.0.1` (form: OC-43); Docker bypassing ufw for published ports, the source is limited to the proxy by a `DOCKER-USER` rule set by a systemd unit started after Docker (lot 3, OC-10). The proxy → host hop stays plain HTTP on the local network, limited by that rule. Every value (domain, addresses) is a variable.
 - Claude: two profiles, subscription (`setup-token`) and API key of a linked Console organization; split per agent (OC-5); overflow for some agents only, chosen at their creation (`dev/studies/claude-and-signal.md`). Connection order: Claude, then Mistral, then OVHcloud later; the main provider in the long run is open (OC-7).
