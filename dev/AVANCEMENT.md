@@ -78,7 +78,6 @@ The only list of what is left to do, check, decide or watch (skill `passation`).
 |---|---|---|---|---|---|
 | OC-19 | P4 | Ask OpenClaw to publish the "sandbox browser" image (issue on the upstream repository) | maintainer | — | ouvert: if wanted |
 | OC-41 | P3 | Skill sources (outside this repository): (the language rule part is done: it lives in the organization's shared kit, OC-47) section « Pile suivie par Dockhand depuis Git » of `docker-compose-security` to report into its sources (OC-3) | maintainer, Claude | — | ouvert: in the skills source repository |
-| OC-45 | P3 | Renovate in this repository, extending the organization's preset; it should also advance the pinned commits of the shared workflows in `.github/workflows/check.yml` | Claude | — | en cours : the Dependency Dashboard of 2026-12-10 listed only the runner image, so a bare commit pin is not read; pinned with its version tag in a comment in lot 8: to read in the dashboard after that merge |
 
 ### Claude's recommendations, not validated
 

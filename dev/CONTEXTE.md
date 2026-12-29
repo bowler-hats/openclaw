@@ -48,4 +48,4 @@ The maintainer's, 2026-12-08, unless stated otherwise.
 ## State
 - Lot 0: repository set up (notes, backlog, lot 1 specification). No code, no image.
 - Lot 7: merge instruction aligned on the organization's rule; `check` workflow (organization's common check only, no own tests yet).
-- Lot 8: starter kit files (`.npmrc`, agent settings), versions by changie and `tools/pret.sh`, `check` calling the common and version checks at `bowler-hats/.github` v0.2.1. No release workflow yet: lot 1 calls the organization's shared workflows (version, image, delivery).
+- Lot 8: starter kit files (`.npmrc`, agent settings), versions by changie and `tools/pret.sh`, `check` calling the common and version checks of `bowler-hats/.github` (pinned commit: `.github/workflows/check.yml`). No release workflow yet: lot 1 calls the organization's shared workflows (version, image, delivery).
