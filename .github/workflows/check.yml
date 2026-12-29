@@ -11,13 +11,16 @@ on:
   push:
     branches: [main]
 permissions: {}
+concurrency: # a newer push to a pull request stops the run it replaces; every other run has a group of its own
+  group: check-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 jobs:
   common:
-    uses: bowler-hats/.github/.github/workflows/common-check.yml@2ff8c34be34380fa53a81b50a1a45c88465cec3a # v0.2.1
+    uses: bowler-hats/.github/.github/workflows/common-check.yml@71e81a5de48b74b166cce9da95331130d94b2e12 # v1.7.0
     permissions:
       contents: read
   version:
-    uses: bowler-hats/.github/.github/workflows/version-check.yml@2ff8c34be34380fa53a81b50a1a45c88465cec3a # v0.2.1
+    uses: bowler-hats/.github/.github/workflows/version-check.yml@71e81a5de48b74b166cce9da95331130d94b2e12 # v1.7.0
     permissions:
       contents: read
   check:
