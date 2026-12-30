@@ -1,6 +1,6 @@
 # Lot 1 — browser image, CI, `deploy` branch
 
-Type: minor, first version of the repository. Review: targeted, Sonnet (`passation` scale), plus `actionlint` and `zizmor` on the workflows. One pull request, opened as a draft from the start.
+Type: minor, first version of the repository. Review: targeted, Sonnet (`passation` scale), plus `actionlint` and `zizmor` on the workflows. One pull request.
 
 ## Purpose
 
