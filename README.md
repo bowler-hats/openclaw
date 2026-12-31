@@ -24,7 +24,7 @@ flowchart LR
 
 ## Why it exists
 
-OpenClaw runs AI agents on your own machine; its gateway is the server that connects them to your messaging apps and tools. The project publishes an image of the gateway, but none of the browser its agents use in a sandbox. This repository builds that image, and delivers both as one hardened stack.
+OpenClaw runs AI agents on your own machine; its gateway is the server that connects them to your messaging apps and tools. The project publishes an image of the gateway, but none of the browser its agents use in a sandbox. This repository will build that image and deliver both as one hardened stack.
 
 ## What it will do
 
