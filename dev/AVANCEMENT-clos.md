@@ -6,6 +6,7 @@ Lines closed in `dev/AVANCEMENT.md`, moved here by the change that closes them, 
 
 | ID | Ligne | P | Qui | Coût | Lot | Statut |
 |---|---|---|---|---|---|---|
+| OC-41 | Skill sources (outside this repository): section « Pile suivie par Dockhand depuis Git » of `docker-compose-security` to report into its sources (OC-3); the language rule part went to the organization's shared kit (OC-47) | P3 | maintainer, Claude | — | — | fait 31/12 : the section is in the skill sources, read there on 31/12, closed by this change |
 | OC-45 | Renovate in this repository, extending the organization's preset; it should also advance the pinned commits of the shared workflows in `.github/workflows/check.yml` | P3 | Claude | — | — | fait 29/12 : PR #9 ; le tableau de bord de Renovate (#5) propose les versions des workflows communs, donc l'épingle est lue ; montée à la main de v0.2.1 à v1.7.0, la proposition attendant son horaire du lundi |
 | OC-47 | Règles communes : règle de langue des dépôts publics déclarée dans `CLAUDE.md` (`Language case: international`), `tools/pret.sh` recopié du kit commun, qui la contrôle ; outils de passation posés dans `dev/outils/` (clés `OUTILS` et `LIGNE_MAX` retirées de `passation.conf`) | P3 | Claude | — | — | fait 24/12 : #7 |
 | OC-46 | Organization rules in the repository (lot P of the organization's plan): `.npmrc`, agent settings, versions by changie and `tools/pret.sh`, check pinned with its version tag | P2 | Claude | — | 8 | fait 10/12 : starter kit files; release workflow left to lot 1 (this repository publishes an image) |
